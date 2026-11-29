@@ -1,15 +1,3 @@
-export const CLOUD_CONFIG = {
-  googleDrive: {
-    clientId: '',
-    apiKey: '',
-    scopes: 'https://www.googleapis.com/auth/drive.file'
-  },
-  dropbox: {
-    appKey: '',
-    redirectUri: window.location.origin + window.location.pathname
-  }
-};
-
 export const PYODIDE_VERSION = '0.26.1';
 export const PYODIDE_CDN = `https://cdn.jsdelivr.net/pyodide/v${PYODIDE_VERSION}/full/`;
 

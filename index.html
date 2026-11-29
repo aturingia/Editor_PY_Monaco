@@ -12,9 +12,6 @@
   <link rel="stylesheet" href="/src/style.css">
 
   <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/dropbox@10.34.0/dist/Dropbox-sdk.min.js"></script>
-  <script src="https://accounts.google.com/gsi/client" async defer></script>
-  <script src="https://apis.google.com/js/api.js" async defer></script>
 </head>
 <body data-layout="auto">
 
@@ -63,7 +60,6 @@
     <button id="export-btn" title="Exportar .py">📤 .py</button>
     <button id="import-zip-btn" title="Importar ZIP">📦 ZIP</button>
     <button id="export-zip-btn" title="Exportar ZIP">📦 ZIP</button>
-    <button id="cloud-export-trigger" title="Exportar a la nube">☁ Nube</button>
     <button id="folder-open-btn" title="Abrir carpeta">📂 Carpeta</button>
     <button id="folder-save-btn" title="Guardar en carpeta">💾 Carpeta</button>
 
@@ -149,34 +145,6 @@
         <button id="conflict-apply">✓ Aplicar</button>
       </div>
     </div>
-  </div>
-</div>
-
-<!-- Modal cloud -->
-<div class="modal-overlay" id="cloud-export-modal">
-  <div class="modal" style="min-width:min(500px, 92vw);">
-    <h3>☁ Exportar a la nube</h3>
-    <div id="cloud-config-warning" style="display:none;padding:12px;background:#5a4a1e;border-radius:4px;margin-bottom:12px;font-size:12px;color:#dcdcaa;">
-      ⚠ Configura tus Client IDs en <code>src/config.js</code>.
-    </div>
-    <div style="display:flex;flex-direction:column;gap:10px;">
-      <button id="export-gdrive" style="padding:14px;background:#1a73e8;justify-content:flex-start;display:flex;align-items:center;gap:12px;">
-        <span style="font-size:20px;">📁</span>
-        <div style="text-align:left;">
-          <div style="font-weight:600;">Google Drive</div>
-          <div style="font-size:11px;opacity:.8;">Descarga el ZIP (súbelo manualmente)</div>
-        </div>
-      </button>
-      <button id="export-dropbox" style="padding:14px;background:#0061ff;justify-content:flex-start;display:flex;align-items:center;gap:12px;">
-        <span style="font-size:20px;">📦</span>
-        <div style="text-align:left;">
-          <div style="font-weight:600;">Dropbox</div>
-          <div style="font-size:11px;opacity:.8;">Descarga el ZIP (súbelo manualmente)</div>
-        </div>
-      </button>
-    </div>
-    <div id="cloud-status" style="margin-top:12px;font-size:12px;color:#858585;text-align:center;"></div>
-    <button class="secondary" id="cloud-close" style="margin-top:12px;width:100%;">Cerrar</button>
   </div>
 </div>
 

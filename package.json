@@ -9,9 +9,8 @@
     "preview:pages": "GITHUB_PAGES=true vite build && vite preview"
   },
   "dependencies": {
-    "monaco-editor": "^0.45.0",
     "jszip": "^3.10.1",
-    "dropbox": "^10.34.0"
+    "monaco-editor": "^0.45.0"
   },
   "devDependencies": {
     "vite": "^5.0.0"

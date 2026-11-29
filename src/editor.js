@@ -24,7 +24,7 @@ export async function initEditor(monaco) {
     value: active?.content || '',
     language: 'python',
     theme: theme,
-    fontSize: isMobile ? 13 : 14,
+    fontSize: isMobile ? 15 : 14,
     fontFamily: 'Consolas, Monaco, "Courier New", monospace',
     minimap: { enabled: !isMobile },
     automaticLayout: true,
@@ -33,10 +33,10 @@ export async function initEditor(monaco) {
     insertSpaces: true,
     wordWrap: 'on',
     smoothScrolling: true,
-    padding: { top: isMobile ? 8 : 12, bottom: isMobile ? 8 : 12 },
+    padding: { top: isMobile ? 10 : 12, bottom: isMobile ? 10 : 12 },
     quickSuggestions: { other: true, comments: false, strings: false },
     suggestOnTriggerCharacters: true,
-    acceptSuggestionOnEnter: isMobile ? 'off' : 'on', // en móvil mejor desactivado
+    acceptSuggestionOnEnter: isMobile ? 'off' : 'on',
     tabCompletion: 'on',
     parameterHints: { enabled: true },
     suggest: {
@@ -46,22 +46,16 @@ export async function initEditor(monaco) {
       showKeywords: true,
       showSnippets: true
     },
-    // Mejor experiencia táctil
     mouseWheelZoom: !isMobile,
-    lineNumbersMinChars: isMobile ? 3 : 5,
+    lineNumbersMinChars: isMobile ? 4 : 5,
     folding: !isMobile,
     glyphMargin: false,
     renderLineHighlight: 'all',
     cursorBlinking: 'smooth',
     cursorSmoothCaretAnimation: 'on',
-    // Accesibilidad
     accessibilitySupport: 'auto',
-    // Longitud de línea para plegado
     wordWrapColumn: 120,
     wrappingIndent: 'indent',
-    // Mantener el cursor visible al escribir con la barra táctil
-    scrollBeyondLastLine: false,
-    // (Añade las siguientes líneas)
     cursorSurroundingLines: 3,
     cursorSurroundingLinesStyle: 'default',
   });
@@ -120,9 +114,9 @@ function updateEditorForViewport() {
                    window.innerWidth < 768;
   currentEditor.updateOptions({
     minimap: { enabled: !isMobile },
-    fontSize: isMobile ? 13 : 14,
-    padding: { top: isMobile ? 8 : 12, bottom: isMobile ? 8 : 12 },
-    lineNumbersMinChars: isMobile ? 3 : 5,
+    fontSize: isMobile ? 15 : 14,
+    padding: { top: isMobile ? 10 : 12, bottom: isMobile ? 10 : 12 },
+    lineNumbersMinChars: isMobile ? 4 : 5,
     folding: !isMobile,
     acceptSuggestionOnEnter: isMobile ? 'off' : 'on',
   });

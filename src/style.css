@@ -41,9 +41,17 @@ body[data-theme="light"] {
 
 html, body {
   height: 100%;
+  min-height: 100%;
   overflow: hidden;
   -webkit-text-size-adjust: 100%;
   -webkit-tap-highlight-color: transparent;
+}
+
+@supports (height: 100dvh) {
+  html, body {
+    height: 100dvh;
+    min-height: 100dvh;
+  }
 }
 
 body {
@@ -286,8 +294,8 @@ main {
   flex: 1;
   padding: 12px;
   font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
-  font-size: 13px;
-  line-height: 1.5;
+  font-size: 14px;
+  line-height: 1.55;
   overflow-y: auto;
   white-space: pre-wrap;
   word-wrap: break-word;
@@ -645,8 +653,8 @@ main {
 @media (max-width: 767px), (max-aspect-ratio: 1/1) and (max-width: 1024px) {
 
   body[data-layout="auto"] {
-    --header-h: 40px;
-    --tabs-h: 34px;
+    --header-h: 44px;
+    --tabs-h: 38px;
   }
 
   /* Header colapsable */
@@ -655,7 +663,7 @@ main {
     min-height: var(--header-h);
   }
   header h1 {
-    font-size: 12px;
+    font-size: 14px;
     max-width: 60vw;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -692,13 +700,13 @@ main {
   }
   .controls button, .controls select {
     padding: 10px 12px;
-    font-size: 14px;
-    min-height: 40px;
+    font-size: 16px;
+    min-height: 44px;
   }
   #status {
     text-align: center;
     padding: 8px;
-    font-size: 12px;
+    font-size: 13px;
   }
 
   /* Main en columna */
@@ -714,12 +722,12 @@ main {
 
   .splitter {
     width: auto;
-    height: 6px;
+    height: 8px;
     background: var(--border);
     cursor: row-resize;
     flex-shrink: 0;
   }
-  .splitter::after { inset: -3px 0; }
+  .splitter::after { inset: -4px 0; }
 
   #output-container {
     width: auto;
@@ -731,24 +739,25 @@ main {
   }
 
   .output-header {
-    padding: 5px 10px;
-    font-size: 10px;
-    min-height: 24px;
+    padding: 6px 10px;
+    font-size: 12px;
+    min-height: 28px;
   }
 
   #output {
     padding: 10px;
-    font-size: 12px;
+    font-size: 14px;
+    line-height: 1.55;
   }
 
-  /* Tabs más compactas */
+  /* Tabs más legibles */
   .tab {
-    padding: 0 8px;
-    font-size: 11px;
+    padding: 0 10px;
+    font-size: 13px;
     gap: 4px;
   }
-  .tab .tab-name { max-width: 30vw; }
-  .tab .close-tab { font-size: 16px; min-width: 22px; }
+  .tab .tab-name { max-width: 32vw; }
+  .tab .close-tab { font-size: 18px; min-width: 24px; }
 
   /* Modales adaptados */
   .modal {
@@ -787,29 +796,29 @@ main {
     right: 12px;
     bottom: 12px;
     padding: 10px 14px;
-    font-size: 12px;
+    font-size: 13px;
     max-width: none;
   }
 
-  #autosave { bottom: 60px; }
+  #autosave { bottom: 60px; font-size: 12px; }
 }
 
 /* Smartphone MUY pequeño (iPhone SE, 320px) */
 @media (max-width: 360px) {
   header h1 {
-    font-size: 11px;
+    font-size: 13px;
     max-width: 50vw;
   }
   button, select {
-    font-size: 11px;
+    font-size: 13px;
     padding: 5px 8px;
   }
   .controls button, .controls select {
-    font-size: 13px;
-    min-height: 38px;
+    font-size: 15px;
+    min-height: 42px;
   }
-  #output { font-size: 11px; padding: 8px; }
-  .tab { font-size: 10px; }
+  #output { font-size: 13px; padding: 8px; }
+  .tab { font-size: 12px; }
 }
 
 /* Tablet vertical y horizontal (iPad, Android tablets) */
@@ -864,180 +873,3 @@ main {
   .tab { font-size: 11px; }
 }
 
-/* ============================================================
-   BARRA DE ATAJOS MÓVIL
-   ============================================================ */
-:root {
-  --toolbar-h: 0px;
-}
-
-.mobile-toolbar {
-  display: none;
-  position: fixed;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  z-index: 90;
-  background: rgba(37, 37, 38, 0.98);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border-top: 1px solid var(--border);
-  padding-bottom: env(safe-area-inset-bottom, 0);
-  box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.4);
-  animation: slideUp 0.25s ease;
-}
-
-@keyframes slideUp {
-  from { transform: translateY(100%); }
-  to { transform: translateY(0); }
-}
-
-.mobile-toolbar.visible {
-  display: block;
-}
-
-.mobile-toolbar.user-disabled {
-  display: none !important;
-}
-
-.mt-scroll {
-  overflow-x: auto;
-  overflow-y: hidden;
-  -webkit-overflow-scrolling: touch;
-  scrollbar-width: none;
-}
-.mt-scroll::-webkit-scrollbar { display: none; }
-
-.mt-row {
-  display: flex;
-  gap: 3px;
-  padding: 6px 6px 0;
-  min-width: max-content;
-}
-.mt-row:last-child { padding-bottom: 6px; }
-
-.mt-row-symbols .mt-btn {
-  font-family: 'Consolas', 'Monaco', monospace;
-  font-size: 15px;
-  min-width: 38px;
-  height: 38px;
-  font-weight: 600;
-}
-
-.mt-row-actions {
-  padding-top: 3px;
-}
-
-.mt-row-extras {
-  padding-top: 3px;
-  border-top: 1px dashed var(--border);
-  margin-top: 3px;
-  padding-bottom: 6px;
-}
-
-.mt-btn {
-  background: var(--bg-tab);
-  color: var(--text);
-  border: 1px solid var(--border);
-  border-radius: 5px;
-  padding: 6px 10px;
-  font-size: 13px;
-  font-weight: 500;
-  cursor: pointer;
-  min-width: 42px;
-  height: 36px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  user-select: none;
-  -webkit-user-select: none;
-  -webkit-tap-highlight-color: transparent;
-  transition: background 0.1s, transform 0.05s;
-  touch-action: manipulation;
-}
-
-.mt-btn:active {
-  background: var(--accent-bg);
-  color: white;
-  transform: scale(0.94);
-}
-
-.mt-btn.accent {
-  background: var(--accent-bg);
-  color: white;
-  border-color: transparent;
-}
-.mt-btn.accent:active {
-  background: var(--accent-hover);
-}
-
-/* Modo claro */
-body[data-theme="light"] .mobile-toolbar {
-  background: rgba(243, 243, 243, 0.98);
-}
-body[data-theme="light"] .mt-btn {
-  background: white;
-  color: var(--text);
-}
-body[data-theme="light"] .mt-btn.accent {
-  background: var(--accent-bg);
-  color: white;
-}
-
-/* Cuando la barra está activa, dar espacio abajo */
-body.has-toolbar main {
-  padding-bottom: var(--toolbar-h);
-}
-
-/* Ajustes en móvil */
-@media (max-width: 767px) {
-  .mt-row-symbols .mt-btn {
-    font-size: 14px;
-    min-width: 36px;
-    height: 36px;
-  }
-  .mt-btn {
-    min-width: 40px;
-    height: 34px;
-    padding: 4px 8px;
-  }
-}
-
-/* Smartphone muy pequeño */
-@media (max-width: 360px) {
-  .mt-row-symbols .mt-btn {
-    font-size: 13px;
-    min-width: 33px;
-    height: 33px;
-    padding: 4px 6px;
-  }
-  .mt-btn {
-    min-width: 36px;
-    height: 32px;
-    font-size: 12px;
-  }
-}
-
-/* En landscape móvil, la barra es más compacta */
-@media (max-width: 900px) and (orientation: landscape) and (max-height: 500px) {
-  .mt-row {
-    padding: 3px 6px 0;
-  }
-  .mt-row-symbols .mt-btn {
-    height: 30px;
-    min-width: 32px;
-    font-size: 12px;
-  }
-  .mt-btn {
-    height: 28px;
-    min-width: 34px;
-    padding: 3px 6px;
-    font-size: 11px;
-  }
-}
-
-/* En desktop nunca se muestra */
-@media (min-width: 1025px) {
-  .mobile-toolbar { display: none !important; }
-}

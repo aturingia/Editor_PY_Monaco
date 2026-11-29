@@ -12,11 +12,9 @@ import { initState, newFile, saveState, registerEditorRef, getActiveContent, get
 import { initEditor } from './editor.js';
 import { initDropzone } from './dropzone.js';
 import { initZipHandlers, importZipFileWithDialog } from './zip.js';
-import { initCloudHandlers } from './cloud.js';
 import { initFsAccessHandlers } from './fs-access.js';
 import { initPyodideWorker } from './workers/pyodide-worker-bridge.js';
 import { initResponsive } from './responsive.js';
-import { initMobileToolbar } from './mobile-toolbar.js';
 // ============================================================
 // MONACO ENVIRONMENT
 // ============================================================
@@ -125,7 +123,6 @@ async function bootstrap() {
   // 3. Módulos de UI
   initDropzone({ importFiles: importFilesHandler });
   initZipHandlers();
-  initCloudHandlers();
   initFsAccessHandlers();
 
   // 4. Botones y atajos
@@ -134,9 +131,6 @@ async function bootstrap() {
 
   // 5. Layout responsivo (splitter, menú móvil, orientación)
   initResponsive();
-
-  // 6. Barra de atajos móvil (solo se muestra en táctil/vertical)
-  initMobileToolbar(editorGlobal);
 
   window.addEventListener('beforeunload', saveState);
   appendOutput('✅ Todo listo. Usa Ctrl+Enter para ejecutar.\n\n', 'info');
