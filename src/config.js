@@ -7,8 +7,7 @@ export const AUTOSAVE_DELAY = 800;
 export const DROP_EXTENSIONS = [
   '.py', '.pyw', '.pyi',
   '.txt', '.md', '.json', '.toml', '.cfg', '.ini', '.yaml', '.yml', '.csv',
-  '.html', '.css', '.js',
-  '.zip'
+  '.html', '.css', '.js'
 ];
 
 export const MAX_FILE_SIZE = 5 * 1024 * 1024;

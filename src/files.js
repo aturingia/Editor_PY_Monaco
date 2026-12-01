@@ -107,19 +107,6 @@ export function closeFile(id) {
   scheduleSave();
 }
 
-export function generateUniqueName(baseName) {
-  const dotIdx = baseName.lastIndexOf('.');
-  const stem = dotIdx > 0 ? baseName.slice(0, dotIdx) : baseName;
-  const ext = dotIdx > 0 ? baseName.slice(dotIdx) : '';
-  let i = 1;
-  let candidate;
-  do {
-    candidate = `${stem}_${i}${ext}`;
-    i++;
-  } while (state.files.some(f => f.name === candidate));
-  return candidate;
-}
-
 export async function importMultipleFiles(files) {
   let imported = 0;
   let skipped = 0;

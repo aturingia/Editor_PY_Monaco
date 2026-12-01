@@ -24,8 +24,7 @@ export default defineConfig({
     rollupOptions: {
       output: {
         manualChunks: {
-          monaco: ['monaco-editor'],
-          jszip: ['jszip']
+          monaco: ['monaco-editor']
         }
       }
     }

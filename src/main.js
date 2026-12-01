@@ -11,8 +11,7 @@ import tsWorker from 'monaco-editor/esm/vs/language/typescript/ts.worker?worker'
 import { initState, newFile, saveState, registerEditorRef, getActiveContent, getFilesSnapshot, loadExample, importMultipleFiles } from './files.js';
 import { initEditor } from './editor.js';
 import { initDropzone } from './dropzone.js';
-import { initZipHandlers, importZipFileWithDialog } from './zip.js';
-import { initFsAccessHandlers } from './fs-access.js';
+import { initFileIOHandlers } from './file-io.js';
 import { initPyodideWorker } from './workers/pyodide-worker-bridge.js';
 import { initResponsive } from './responsive.js';
 // ============================================================
@@ -122,8 +121,7 @@ async function bootstrap() {
 
   // 3. Módulos de UI
   initDropzone({ importFiles: importFilesHandler });
-  initZipHandlers();
-  initFsAccessHandlers();
+  initFileIOHandlers();
 
   // 4. Botones y atajos
   bindHeaderButtons();
@@ -189,8 +187,6 @@ function bindKeyboardShortcuts(editor) {
   editor.addCommand(mod.CtrlCmd | k.KeyN, () => newFile());
   editor.addCommand(mod.CtrlCmd | k.KeyO, () => document.getElementById('import-btn').click());
   editor.addCommand(mod.CtrlCmd | k.KeyE, () => document.getElementById('export-btn').click());
-  editor.addCommand(mod.CtrlCmd | mod.Shift | k.KeyO, () => document.getElementById('import-zip-btn').click());
-  editor.addCommand(mod.CtrlCmd | mod.Shift | k.KeyE, () => document.getElementById('export-zip-btn').click());
 }
 
 // ============================================================
@@ -260,18 +256,9 @@ export function showInputModal(promptText, worker) {
 // IMPORTAR ARCHIVOS (drag & drop)
 // ============================================================
 async function importFilesHandler(files) {
-  const zips = files.filter(f => f.path.toLowerCase().endsWith('.zip'));
-  const others = files.filter(f => !f.path.toLowerCase().endsWith('.zip'));
-
-  if (others.length) {
-    const result = await importMultipleFiles(others);
-    showToast(`📥 ${result.imported} importados · ${result.skipped} saltados`, 'info');
-  }
-
-  for (const { file } of zips) {
-    showToast(`📦 Extrayendo ${file.name}...`, 'info');
-    await importZipFileWithDialog(file);
-  }
+  if (!files.length) return;
+  const result = await importMultipleFiles(files);
+  showToast(`📥 ${result.imported} importados · ${result.skipped} saltados`, 'info');
 }
 
 // ============================================================

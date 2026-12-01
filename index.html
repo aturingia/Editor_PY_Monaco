@@ -11,7 +11,7 @@
   <title>Python Editor Pro</title>
   <link rel="stylesheet" href="/src/style.css">
 
-  <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+
 </head>
 <body data-layout="auto">
 
@@ -56,12 +56,8 @@
       <option value="multifile">Proyecto multi-archivo</option>
     </select>
 
-    <button id="import-btn" title="Importar .py">📥 .py</button>
-    <button id="export-btn" title="Exportar .py">📤 .py</button>
-    <button id="import-zip-btn" title="Importar ZIP">📦 ZIP</button>
-    <button id="export-zip-btn" title="Exportar ZIP">📦 ZIP</button>
-    <button id="folder-open-btn" title="Abrir carpeta">📂 Carpeta</button>
-    <button id="folder-save-btn" title="Guardar en carpeta">💾 Carpeta</button>
+    <button id="import-btn" title="Importar .py">📥 Importar</button>
+    <button id="export-btn" title="Exportar .py">📤 Exportar</button>
 
     <button id="run-btn" disabled>▶ Ejecutar</button>
     <button id="stop-btn" class="danger" disabled>■ Stop</button>
@@ -102,49 +98,7 @@
   <div class="drop-message">
     <span class="icon">📥</span>
     <div class="title">Suelta tus archivos</div>
-    <div class="hint">.py · carpetas · .zip (se descomprimen automáticamente)</div>
-  </div>
-</div>
-
-<!-- Panel de conflictos -->
-<div id="conflict-modal">
-  <div class="conflict-dialog">
-    <div class="conflict-header">
-      <h3>⚠ Conflictos <span class="count" id="conflict-count">0</span></h3>
-      <button class="secondary" id="conflict-cancel">Cancelar</button>
-    </div>
-    <div class="conflict-body">
-      <div class="conflict-list" id="conflict-list"></div>
-      <div class="conflict-detail">
-        <div class="detail-header">
-          <span class="filename" id="conflict-filename">—</span>
-          <div class="detail-actions">
-            <button id="act-replace">🔄</button>
-            <button id="act-rename">📝</button>
-            <button id="act-skip">⏭</button>
-          </div>
-        </div>
-        <div class="diff-view">
-          <div class="diff-pane left">
-            <div class="pane-label">Actual</div>
-            <pre id="diff-old"></pre>
-          </div>
-          <div class="diff-pane right">
-            <div class="pane-label">Nuevo</div>
-            <pre id="diff-new"></pre>
-          </div>
-        </div>
-      </div>
-    </div>
-    <div class="conflict-footer">
-      <div class="left-actions">
-        <button class="secondary" id="conflict-all-replace">🔄 Todos</button>
-        <button class="secondary" id="conflict-all-skip">⏭ Saltar</button>
-      </div>
-      <div class="right-actions">
-        <button id="conflict-apply">✓ Aplicar</button>
-      </div>
-    </div>
+    <div class="hint">.py y archivos compatibles</div>
   </div>
 </div>
 
