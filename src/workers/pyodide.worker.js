@@ -60,7 +60,7 @@ if '${projectPath}' not in sys.path:
     await pyodide.loadPackage('matplotlib');
     await pyodide.runPythonAsync(`
 import matplotlib
-matplotlib.use('module://matplotlib_pyodide.wasm_backend')
+matplotlib.use('Agg', force=True)
 import io
 
 def _show_svg(svg_str):
